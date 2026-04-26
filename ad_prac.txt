@@ -1187,6 +1187,134 @@ export default function App() {
 
 
 
+9ex
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: ExpensePage(),
+    );
+  }
+}
+
+class ExpensePage extends StatefulWidget {
+  @override
+  _ExpensePageState createState() => _ExpensePageState();
+}
+
+class _ExpensePageState extends State<ExpensePage> {
+
+  TextEditingController amountController = TextEditingController();
+
+  String type = "expense"; // income / expense
+  String category = "Food";
+
+  List<Map<String, dynamic>> data = [];
+
+  void addEntry() {
+    double amt = double.tryParse(amountController.text) ?? 0;
+
+    setState(() {
+      data.add({
+        "amount": amt,
+        "type": type,
+        "category": category,
+        "date": DateTime.now()
+      });
+    });
+
+    amountController.clear();
+  }
+
+  Map<String, double> getWeeklySummary(String typeFilter) {
+    Map<String, double> result = {};
+
+    DateTime now = DateTime.now();
+    DateTime weekAgo = now.subtract(Duration(days: 7));
+
+    for (var item in data) {
+      if (item["type"] == typeFilter &&
+          item["date"].isAfter(weekAgo)) {
+
+        String cat = item["category"];
+        result[cat] = (result[cat] ?? 0) + item["amount"];
+      }
+    }
+
+    return result;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+
+    var incomeSummary = getWeeklySummary("income");
+    var expenseSummary = getWeeklySummary("expense");
+
+    return Scaffold(
+      appBar: AppBar(title: Text("Expense Manager")),
+
+      body: Column(
+        children: [
+
+          TextField(
+            controller: amountController,
+            keyboardType: TextInputType.number,
+            decoration: InputDecoration(labelText: "Amount"),
+          ),
+
+          DropdownButton<String>(
+            value: type,
+            items: ["income", "expense"]
+                .map((e) => DropdownMenuItem(value: e, child: Text(e)))
+                .toList(),
+            onChanged: (val) => setState(() => type = val!),
+          ),
+
+          DropdownButton<String>(
+            value: category,
+            items: ["Food", "Travel", "Salary", "Other"]
+                .map((e) => DropdownMenuItem(value: e, child: Text(e)))
+                .toList(),
+            onChanged: (val) => setState(() => category = val!),
+          ),
+
+          ElevatedButton(
+            onPressed: addEntry,
+            child: Text("Add"),
+          ),
+
+          Text("Weekly Income (Category-wise)"),
+          ...incomeSummary.entries.map((e) =>
+              Text("${e.key}: ${e.value}")
+          ),
+
+          Text("Weekly Expense (Category-wise)"),
+          ...expenseSummary.entries.map((e) =>
+              Text("${e.key}: ${e.value}")
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
 
 
 

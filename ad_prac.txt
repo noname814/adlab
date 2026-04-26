@@ -4,41 +4,58 @@ Dont know if it works
 
 For generating notifications:
 
+package com.example.notificationapp;
+
+import android.app.NotificationChannel;
 import android.app.NotificationManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.widget.Button;
+
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.NotificationCompat;
-
+import androidx.core.app.NotificationManagerCompat;
 
 public class MainActivity extends AppCompatActivity {
 
+    String CHANNEL_ID = "my_channel";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-
         Button btn = findViewById(R.id.notifyBtn);
 
+        createChannel(); // required for Android 8+
 
-        btn.setOnClickListener(v -> {
+        btn.setOnClickListener(v -> showNotification());
+    }
 
+    void showNotification() {
 
-            NotificationCompat.Builder builder =
-                    new NotificationCompat.Builder(this)
-                            .setSmallIcon(android.R.drawable.ic_dialog_info)
-                            .setContentTitle("Hello")
-                            .setContentText("Simple Notification");
+        NotificationCompat.Builder builder =
+                new NotificationCompat.Builder(this, CHANNEL_ID)
+                        .setSmallIcon(android.R.drawable.ic_dialog_info)
+                        .setContentTitle("Hello")
+                        .setContentText("This is a simple notification")
+                        .setPriority(NotificationCompat.PRIORITY_DEFAULT);
 
+        NotificationManagerCompat manager = NotificationManagerCompat.from(this);
+        manager.notify(1, builder.build());
+    }
 
-            NotificationManager manager =
-                    (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+    void createChannel() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            NotificationChannel channel = new NotificationChannel(
+                    CHANNEL_ID,
+                    "My Channel",
+                    NotificationManager.IMPORTANCE_DEFAULT
+            );
 
-
-            manager.notify(1, builder.build());
-        });
+            NotificationManager manager = getSystemService(NotificationManager.class);
+            manager.createNotificationChannel(channel);
+        }
     }
 }
 
@@ -365,6 +382,8 @@ public class MainActivity extends AppCompatActivity {
 
 3ex
 
+add this before application in androidmanifest.xml:
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
 
 .xml
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -395,29 +414,31 @@ public class MainActivity extends AppCompatActivity {
 
 package com.example.emailapp;
 
-
+import android.app.NotificationChannel;
 import android.app.NotificationManager;
+import android.app.PendingIntent;
 import android.content.Intent;
+import android.os.Build;
 import android.os.Bundle;
 import android.widget.Button;
 
-
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.NotificationCompat;
-
+import androidx.core.app.NotificationManagerCompat;
 
 public class MainActivity extends AppCompatActivity {
 
+    String CHANNEL_ID = "mail_channel";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-
         Button sendBtn = findViewById(R.id.sendBtn);
         Button notifyBtn = findViewById(R.id.notifyBtn);
 
+        createChannel();
 
         // SEND EMAIL
         sendBtn.setOnClickListener(v -> {
@@ -427,28 +448,46 @@ public class MainActivity extends AppCompatActivity {
             intent.putExtra(Intent.EXTRA_SUBJECT, "Test Mail");
             intent.putExtra(Intent.EXTRA_TEXT, "Hello from Android");
 
-
             startActivity(Intent.createChooser(intent, "Send Email"));
         });
 
+        // RECEIVE EMAIL → SHOW NOTIFICATION
+        notifyBtn.setOnClickListener(v -> showNotification());
+    }
 
-        // SIMULATE RECEIVING EMAIL → SHOW NOTIFICATION
-        notifyBtn.setOnClickListener(v -> {
+    void showNotification() {
 
+        // When notification is clicked → open app
+        Intent intent = new Intent(this, MainActivity.class);
+        PendingIntent pendingIntent = PendingIntent.getActivity(
+                this, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+        );
 
-            NotificationCompat.Builder builder =
-                    new NotificationCompat.Builder(this)
-                            .setSmallIcon(android.R.drawable.ic_dialog_email)
-                            .setContentTitle("New Message")
-                            .setContentText("You have received a new mail");
+        NotificationCompat.Builder builder =
+                new NotificationCompat.Builder(this, CHANNEL_ID)
+                        .setSmallIcon(android.R.drawable.ic_dialog_email)
+                        .setContentTitle("New Email")
+                        .setContentText("You received a new message")
+                        .setPriority(NotificationCompat.PRIORITY_HIGH)
+                        .setContentIntent(pendingIntent)
+                        .setAutoCancel(true);
 
+        NotificationManagerCompat manager = NotificationManagerCompat.from(this);
+        manager.notify(1, builder.build());
+    }
 
-            NotificationManager manager =
-                    (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+    void createChannel() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
 
+            NotificationChannel channel = new NotificationChannel(
+                    CHANNEL_ID,
+                    "Mail Notifications",
+                    NotificationManager.IMPORTANCE_HIGH
+            );
 
-            manager.notify(1, builder.build());
-        });
+            NotificationManager manager = getSystemService(NotificationManager.class);
+            manager.createNotificationChannel(channel);
+        }
     }
 }
 

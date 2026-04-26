@@ -1,0 +1,1471 @@
+﻿Download git from cmd: winget install --id Git.Git -e --source winget 
+Dont know if it works
+
+
+For generating notifications:
+
+import android.app.NotificationManager;
+import android.os.Bundle;
+import android.widget.Button;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.NotificationCompat;
+
+
+public class MainActivity extends AppCompatActivity {
+
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+
+        Button btn = findViewById(R.id.notifyBtn);
+
+
+        btn.setOnClickListener(v -> {
+
+
+            NotificationCompat.Builder builder =
+                    new NotificationCompat.Builder(this)
+                            .setSmallIcon(android.R.drawable.ic_dialog_info)
+                            .setContentTitle("Hello")
+                            .setContentText("Simple Notification");
+
+
+            NotificationManager manager =
+                    (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+
+
+            manager.notify(1, builder.build());
+        });
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+1
+
+
+activity_main.xml:
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/mainLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+>
+
+
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Hello Android!"
+        android:textSize="18sp"
+        android:layout_marginBottom="20dp"/>
+
+
+    <Button
+        android:id="@+id/btnChange"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Change Style"/>
+</LinearLayout>
+
+
+MainActivity.java:
+
+
+package com.example.example;
+
+
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import androidx.appcompat.app.AppCompatActivity;
+
+
+public class MainActivity extends AppCompatActivity {
+
+
+    boolean changed = false;
+
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+
+        TextView textView = findViewById(R.id.textView);
+        Button button = findViewById(R.id.btnChange);
+        LinearLayout layout = findViewById(R.id.mainLayout);
+
+
+        button.setOnClickListener(v -> {
+
+
+            if (!changed) {
+                layout.setBackgroundColor(Color.LTGRAY);
+
+
+                textView.setTypeface(null, Typeface.BOLD_ITALIC);
+
+
+                textView.setTextSize(24);
+
+
+                changed = true;
+
+
+            } else {
+
+
+                layout.setBackgroundColor(Color.WHITE);
+                textView.setTypeface(null, Typeface.NORMAL);
+                textView.setTextSize(18);
+
+
+                changed = false;
+            }
+        });
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+2
+
+
+.xml
+
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+
+    <EditText
+        android:id="@+id/num1"
+        android:hint="Enter first number"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+
+    <EditText
+        android:id="@+id/num2"
+        android:hint="Enter second number"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+
+    <Button
+        android:id="@+id/add"
+        android:text="+"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+
+    <Button
+        android:id="@+id/sub"
+        android:text="-"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+
+    <Button
+        android:id="@+id/mul"
+        android:text="*"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+
+    <Button
+        android:id="@+id/div"
+        android:text="/"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+
+    <TextView
+        android:id="@+id/result"
+        android:text="Result"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+
+</LinearLayout>
+
+
+.java
+
+
+package com.example.calculator;
+
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.*;
+import androidx.appcompat.app.AppCompatActivity;
+
+
+public class MainActivity extends AppCompatActivity {
+
+
+    EditText num1, num2;
+    TextView result;
+    Button add, sub, mul, div;
+
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+
+        num1 = findViewById(R.id.num1);
+        num2 = findViewById(R.id.num2);
+        result = findViewById(R.id.result);
+
+
+        add = findViewById(R.id.add);
+        sub = findViewById(R.id.sub);
+        mul = findViewById(R.id.mul);
+        div = findViewById(R.id.div);
+
+
+        add.setOnClickListener(v -> calculate("+"));
+        sub.setOnClickListener(v -> calculate("-"));
+        mul.setOnClickListener(v -> calculate("*"));
+        div.setOnClickListener(v -> calculate("/"));
+    }
+
+
+    void calculate(String op) {
+
+
+        double n1 = Double.parseDouble(num1.getText().toString());
+        double n2 = Double.parseDouble(num2.getText().toString());
+
+
+        double res = 0;
+
+
+        switch(op) {
+            case "+": res = n1 + n2; break;
+            case "-": res = n1 - n2; break;
+            case "*": res = n1 * n2; break;
+            case "/": res = n1 / n2; break;
+        }
+
+
+        result.setText("Result: " + res);
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+3
+
+
+.xml
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+
+    <Button
+        android:id="@+id/sendBtn"
+        android:text="Send Email"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+
+    <Button
+        android:id="@+id/notifyBtn"
+        android:text="Simulate Receive Mail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+
+</LinearLayout>
+
+
+.java
+
+
+package com.example.emailapp;
+
+
+import android.app.NotificationManager;
+import android.content.Intent;
+import android.os.Bundle;
+import android.widget.Button;
+
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.NotificationCompat;
+
+
+public class MainActivity extends AppCompatActivity {
+
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+
+        Button sendBtn = findViewById(R.id.sendBtn);
+        Button notifyBtn = findViewById(R.id.notifyBtn);
+
+
+        // SEND EMAIL
+        sendBtn.setOnClickListener(v -> {
+            Intent intent = new Intent(Intent.ACTION_SEND);
+            intent.setType("message/rfc822");
+            intent.putExtra(Intent.EXTRA_EMAIL, new String[]{"abc@gmail.com"});
+            intent.putExtra(Intent.EXTRA_SUBJECT, "Test Mail");
+            intent.putExtra(Intent.EXTRA_TEXT, "Hello from Android");
+
+
+            startActivity(Intent.createChooser(intent, "Send Email"));
+        });
+
+
+        // SIMULATE RECEIVING EMAIL → SHOW NOTIFICATION
+        notifyBtn.setOnClickListener(v -> {
+
+
+            NotificationCompat.Builder builder =
+                    new NotificationCompat.Builder(this)
+                            .setSmallIcon(android.R.drawable.ic_dialog_email)
+                            .setContentTitle("New Message")
+                            .setContentText("You have received a new mail");
+
+
+            NotificationManager manager =
+                    (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+
+
+            manager.notify(1, builder.build());
+        });
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+4
+
+
+Activity_main.xml
+
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+
+    <Button
+        android:id="@+id/btnAvailable"
+        android:text="Show Available Books"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+
+    <Button
+        android:id="@+id/btnLent"
+        android:text="Show Lent Books"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+
+    <Button
+        android:id="@+id/btnReserved"
+        android:text="Show Reserved Books"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+
+    <TextView
+        android:id="@+id/result"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+</LinearLayout>
+
+
+.java
+
+
+package com.example.myapplication;
+
+
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.TextView;
+import androidx.appcompat.app.AppCompatActivity;
+
+
+public class MainActivity extends AppCompatActivity {
+
+
+    SQLiteDatabase db;
+    TextView result;
+
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+
+        result = findViewById(R.id.result);
+
+
+        // Create or open DB
+        db = openOrCreateDatabase("library.db", MODE_PRIVATE, null);
+
+
+        // Create table
+        db.execSQL("CREATE TABLE IF NOT EXISTS books(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, status TEXT)");
+
+
+        // Insert sample data
+        db.execSQL("INSERT INTO books(name, status) VALUES('Java', 'available')");
+        db.execSQL("INSERT INTO books(name, status) VALUES('Python', 'lent')");
+        db.execSQL("INSERT INTO books(name, status) VALUES('C++', 'reserved')");
+
+
+        Button btnAvailable = findViewById(R.id.btnAvailable);
+        Button btnLent = findViewById(R.id.btnLent);
+        Button btnReserved = findViewById(R.id.btnReserved);
+
+
+        btnAvailable.setOnClickListener(v -> showBooks("available"));
+        btnLent.setOnClickListener(v -> showBooks("lent"));
+        btnReserved.setOnClickListener(v -> showBooks("reserved"));
+    }
+
+
+    void showBooks(String status) {
+
+
+        Cursor cursor = db.rawQuery(
+                "SELECT * FROM books WHERE status = ?",
+                new String[]{status}
+        );
+
+
+        StringBuilder data = new StringBuilder();
+
+
+        while (cursor.moveToNext()) {
+            data.append(cursor.getString(1)).append("\n");
+        }
+
+
+        result.setText(data.toString());
+        cursor.close();
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+5:
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Login App</title>
+</head>
+
+
+<body>
+
+
+    <!-- Header Image -->
+    <div>
+        <img src="img/logo.png" width="100%">
+    </div>
+
+
+    <!-- Label -->
+    <div>
+        <h2>User Login</h2>
+    </div>
+
+
+    <!-- Login Form -->
+    <div>
+        <form onsubmit="return submitForm()">
+
+
+            <label>Username:</label><br>
+            <input type="text" id="username"><br><br>
+
+
+            <label>Password:</label><br>
+            <input type="password" id="password"><br><br>
+
+
+            <!-- Buttons -->
+            <button type="submit">Submit</button>
+            <button type="reset">Reset</button>
+
+
+        </form>
+    </div>
+
+
+    <script>
+        function submitForm() {
+            var user = document.getElementById("username").value;
+            var pass = document.getElementById("password").value;
+
+
+            if(user === "" || pass === "") {
+                alert("Enter username and password");
+                return false;
+            } else {
+                alert("Login Successful");
+                return true;
+            }
+        }
+    </script>
+
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+6:
+Cmd: cordova plugin add cordova-plugin-geolocation
+cmd: adb emu geo fix 80.23 13.02
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Location App</title>
+</head>
+
+
+<body>
+
+
+    <h2>Find Current Location</h2>
+
+
+    <button onclick="getLocation()">Get Location</button>
+
+
+    <p id="output"></p>
+
+
+    <script>
+        document.addEventListener("deviceready", function () {
+            console.log("Device Ready");
+        });
+
+
+        function getLocation() {
+
+
+            var output = document.getElementById("output");
+
+
+            if (!navigator.geolocation) {
+                output.innerHTML = "Geolocation not supported";
+                return;
+            }
+
+
+            output.innerHTML = "Fetching location...";
+           
+            navigator.geolocation.getCurrentPosition(
+
+
+                function(position) {
+                    var lat = position.coords.latitude;
+                    var lon = position.coords.longitude;
+
+
+                    output.innerHTML =
+                        "Latitude: " + lat + "<br>" +
+                        "Longitude: " + lon;
+                },
+
+
+                function(error) {
+                    output.innerHTML = error.message;
+                },
+                {
+                    enableHighAccuracy: true,
+                }
+
+
+            );
+        }
+    </script>
+
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+7
+
+
+Works if u paste it in home.tsx and not in app.tsx
+
+
+
+
+import React, { useState } from "react";
+import { IonApp, IonContent, IonButton, IonList,IonItem } from "@ionic/react";
+
+
+export default function App() {
+  const [input, setInput] = useState("");
+  const [results, setResults] = useState([]);
+
+
+  const recipes = [
+    {
+      name: "Omelette",
+      ingredients: ["egg", "salt", "oil"],
+      nutrition: "Protein: 6g, Calories: 150",
+      instructions: "Beat eggs, add salt, cook in oil."
+    },
+    {
+      name: "Tomato Rice",
+      ingredients: ["rice", "tomato", "salt"],
+      nutrition: "Carbs: 40g, Calories: 200",
+      instructions: "Cook rice, mix with tomato and salt."
+    },
+    {
+      name: "Fruit Salad",
+      ingredients: ["apple", "banana", "orange"],
+      nutrition: "Vitamins, Calories: 120",
+      instructions: "Cut fruits and mix."
+    }
+  ];
+
+
+  function findRecipes() {
+    const userIngredients = input.toLowerCase().split(",");
+
+
+    const matched = recipes.filter(recipe =>
+      recipe.ingredients.some(ing =>
+        userIngredients.includes(ing)
+      )
+    );
+
+
+    setResults(matched);
+  }
+
+
+  return (
+    <IonApp>
+      <IonContent >
+
+
+        <h2>Recipe Finder</h2>
+
+
+        <input
+          type="text"
+          placeholder="Enter ingredients (comma separated)"
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+        />
+
+
+        <br /><br />
+
+
+        {/* ✅ Ionic Button */}
+        <IonButton onClick={findRecipes}>
+          Find Recipes
+        </IonButton>
+
+
+        <IonList>
+          {results.map((r, index) => (
+            <IonItem >
+              <h3>{r.name}</h3>
+              <p><b>Nutrition:</b> {r.nutrition}</p>
+              <p><b>Instructions:</b> {r.instructions}</p>
+            
+            </IonItem>
+          ))}
+        </IonList>
+
+
+      </IonContent>
+    </IonApp>
+  );
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+8
+
+
+import React, { useState } from "react";
+import { View, Text, TextInput, Button } from "react-native";
+
+
+export default function App() {
+
+
+  const [height, setHeight] = useState("");
+  const [weight, setWeight] = useState("");
+  const [bmi, setBmi] = useState("");
+  const [status, setStatus] = useState("");
+
+
+  function calculateBMI() {
+
+
+    let h = parseFloat(height);
+    let w = parseFloat(weight);
+
+
+    if (isNaN(h) || isNaN(w)) {
+      setBmi("Enter valid values");
+      return;
+    }
+
+
+    let result = w / (h * h); // height in meters
+
+
+    setBmi(result.toFixed(2));
+
+
+    if (result < 18.5) {
+      setStatus("Underweight");
+    } else if (result < 25) {
+      setStatus("Normal");
+    } else if (result < 30) {
+      setStatus("Overweight");
+    } else {
+      setStatus("Obese");
+    }
+  }
+
+
+  return (
+    <View>
+
+
+      <Text>BMI Calculator</Text>
+
+
+      <TextInput
+        placeholder="Enter height (meters)"
+        keyboardType="numeric"
+        onChangeText={setHeight}
+      />
+
+
+      <TextInput
+        placeholder="Enter weight (kg)"
+        keyboardType="numeric"
+        onChangeText={setWeight}
+      />
+
+
+      <Button title="Calculate BMI" onPress={calculateBMI} />
+
+
+      <Text>BMI: {bmi}</Text>
+      <Text>Status: {status}</Text>
+
+
+    </View>
+  );
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+10
+
+
+import React, { useState } from "react";
+
+
+function App() {
+
+
+  const [value, setValue] = useState("");
+  const [result, setResult] = useState("");
+  const [type, setType] = useState("km_to_miles");
+
+
+  function convert() {
+    let val = parseFloat(value);
+
+
+    if (isNaN(val)) {
+      setResult("Enter a valid number");
+      return;
+    }
+
+
+    let res = 0;
+
+
+    if (type === "km_to_miles") {
+      res = val * 0.621371;
+    } 
+    else if (type === "miles_to_km") {
+      res = val * 1.60934;
+    } 
+    else if (type === "kg_to_pounds") {
+      res = val * 2.20462;
+    } 
+    else if (type === "pounds_to_kg") {
+      res = val * 0.453592;
+    }
+
+
+    setResult(res);
+  }
+
+
+  return (
+    <div>
+      <h2>Unit Converter</h2>
+
+
+      <input
+        type="text"
+        placeholder="Enter value"
+        onChange={(e) => setValue(e.target.value)}
+      />
+      <br /><br />
+
+
+      <select onChange={(e) => setType(e.target.value)}>
+        <option value="km_to_miles">KM to Miles</option>
+        <option value="miles_to_km">Miles to KM</option>
+        <option value="kg_to_pounds">KG to Pounds</option>
+        <option value="pounds_to_kg">Pounds to KG</option>
+      </select>
+
+
+      <br /><br />
+
+
+      <button onClick={convert}>Convert</button>
+
+
+      <h3>Result: {result}</h3>
+    </div>
+  );
+}
+
+
+export default App;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+11
+
+
+import React, { useState } from "react";
+
+
+function App() {
+
+
+  const [task, setTask] = useState("");
+  const [tasks, setTasks] = useState([]);
+
+
+  // Add Task
+  function addTask() {
+    if (task === "") return;
+
+
+    setTasks([...tasks, task]);
+    setTask("");
+  }
+
+
+  // Delete Task
+  function deleteTask(index) {
+    const newTasks = tasks.filter((t, i) => i !== index);
+    setTasks(newTasks);
+  }
+
+
+  return (
+    <div>
+      <h2>To-Do App</h2>
+
+
+      <input
+        type="text"
+        placeholder="Enter task"
+        value={task}
+        onChange={(e) => setTask(e.target.value)}
+      />
+      <button onClick={addTask}>Add</button>
+
+
+      <ul>
+        {tasks.map((t, index) => (
+          <li key={index}>
+            {t}
+            <button onClick={() => deleteTask(index)}>Delete</button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+
+export default App;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+JAVA FILES:
+import android.os.Bundle; import android.widget.*;
+import androidx.appcompat.app.AppCompatActivity;
+
+
+public class MainActivity extends AppCompatActivity {
+    protected void onCreate(Bundle b) {
+        super.onCreate(b);
+        setContentView(R.layout.activity_main);
+        EditText n1 = findViewById(R.id.n1), n2 = findViewById(R.id.n2);
+        TextView res = findViewById(R.id.result);
+
+
+        findViewById(R.id.add).setOnClickListener(v -> calc(n1, n2, res, '+'));
+        findViewById(R.id.sub).setOnClickListener(v -> calc(n1, n2, res, '-'));
+        findViewById(R.id.mul).setOnClickListener(v -> calc(n1, n2, res, '*'));
+        findViewById(R.id.div).setOnClickListener(v -> calc(n1, n2, res, '/'));
+    }
+
+
+    void calc(EditText n1, EditText n2, TextView res, char op) {
+        double a = Double.parseDouble(n1.getText().toString());
+        double b = Double.parseDouble(n2.getText().toString());
+// can use simple if else stmt too        
+double r = switch (op) {
+            case '+' -> a + b; case '-' -> a - b;
+            case '*' -> a * b; default -> b != 0 ? a / b : 0;
+        };
+        res.setText("Result: " + r);
+    }
+}

@@ -59,7 +59,7 @@ public class MainActivity extends AppCompatActivity {
 
 
 
-1
+1ex
 
 
 activity_main.xml:
@@ -170,7 +170,7 @@ public class MainActivity extends AppCompatActivity {
 
 
 
-2
+2ex
 
 
 .xml
@@ -363,7 +363,7 @@ public class MainActivity extends AppCompatActivity {
 
 
 
-3
+3ex
 
 
 .xml
@@ -487,7 +487,7 @@ public class MainActivity extends AppCompatActivity {
 
 
 
-4
+4ex
 
 
 Activity_main.xml
@@ -677,7 +677,8 @@ public class MainActivity extends AppCompatActivity {
 
 
 
-5:
+5ex
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -808,7 +809,7 @@ public class MainActivity extends AppCompatActivity {
 
 
 
-6:
+6ex
 Cmd: cordova plugin add cordova-plugin-geolocation
 cmd: adb emu geo fix 80.23 13.02
 
@@ -942,7 +943,7 @@ cmd: adb emu geo fix 80.23 13.02
 
 
 
-7
+7ex
 
 
 Works if u paste it in home.tsx and not in app.tsx
@@ -1055,7 +1056,7 @@ export default function App() {
 
 
 
-8
+8ex
 
 
 import React, { useState } from "react";
@@ -1185,7 +1186,7 @@ export default function App() {
 
 
 
-10
+10ex
 
 
 import React, { useState } from "react";
@@ -1312,7 +1313,7 @@ export default App;
 
 
 
-11
+11ex
 
 
 import React, { useState } from "react";
